@@ -17,8 +17,8 @@ SIGNING=()
 Tools/build-helpers.sh || exit 1   # embedded components; does nothing when already built
 xcodegen generate -q
 xcodebuild -project ToolKit.xcodeproj -scheme ToolKit -configuration Release \
-  -destination "generic/platform=macOS" -derivedDataPath build/Release -allowProvisioningUpdates "${SIGNING[@]}" build | grep -E "error:|^\*\* BUILD" || true
-APP=build/Release/Build/Products/Release/ToolKit.app
+  -destination "generic/platform=macOS" -derivedDataPath build.noindex/Release -allowProvisioningUpdates "${SIGNING[@]}" build | grep -E "error:|^\*\* BUILD" || true
+APP=build.noindex/Release/Build/Products/Release/ToolKit.app
 codesign --verify --deep --strict "$APP"
 STAGE=$(mktemp -d)
 cp -R "$APP" "$STAGE/"

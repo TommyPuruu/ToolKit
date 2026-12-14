@@ -83,13 +83,13 @@ cp local.env.example local.env  # Team ID per la firma (e percorso di Xcode se n
 Verifica end-to-end dei motori (solo Debug): genera file campione, li converte e li rilegge, crea ed estrae archivi, testa le regole del guard ed esegue una scansione in sola lettura.
 
 ```bash
-build/DerivedData/Build/Products/Debug/ToolKit.app/Contents/MacOS/ToolKit --selftest /tmp/toolkit-test --video "/System/Library/Wallpapers/.default/Golden Gate.mov"
+build.noindex/DerivedData/Build/Products/Debug/ToolKit.app/Contents/MacOS/ToolKit --selftest /tmp/toolkit-test --video "/System/Library/Wallpapers/.default/Golden Gate.mov"
 ```
 
 Prova del download su YouTube (usa Internet):
 
 ```bash
-build/DerivedData/Build/Products/Debug/ToolKit.app/Contents/MacOS/ToolKit --selftest-download /tmp/toolkit-download
+build.noindex/DerivedData/Build/Products/Debug/ToolKit.app/Contents/MacOS/ToolKit --selftest-download /tmp/toolkit-download
 ```
 
 ## Limiti dichiarati
