@@ -123,8 +123,8 @@ enum DebugSelfTest {
             (cp949, ["srt"]),
             (obj, ["stl", "ply", "glb", "gltf", "3mf", "usdz", "model-preview"]),
             (gcode, ["png", "gcode-iso", "svg"]),
-            (wav, ["m4a", "alac", "flac", "aiff", "caf", "m4r"]),
-        ] + (mp4.map { [($0, ["mp4", "mp4-hevc", "gif-anim", "m4a", "livephoto", "motionphoto"])] } ?? [])
+            (wav, ["m4a", "alac", "flac", "aiff", "caf", "m4r", "mp3", "opus", "wv", "ac3"]),
+        ] + (mp4.map { [($0, ["mp4", "mp4-hevc", "gif-anim", "m4a", "livephoto", "motionphoto", "mkv", "avi"])] } ?? [])
         var produced: [URL: URL] = [:]
         for (input, outputs) in plan {
             guard let format = FormatCatalog.detect(input) else { log("FAIL detect \(input.lastPathComponent)"); continue }

@@ -64,8 +64,12 @@ struct LocalToolAdapter: ConverterEngineProtocol {
 
     func missingTool(for input: FileFormat, output: FileFormat) -> LocalTool? {
         guard let route = route(for: input, output: output) else { return nil }
+        if route.tool == .ffmpeg, LocalTool.ffmpeg.isEmbedded, Self.needsFullFFmpeg.contains(output.id) { return .ffmpeg }
         return route.tool.isAvailable ? nil : route.tool
     }
+
+    /// Encoders left out of the embedded FFmpeg (GPL or heavy): these need a full installation.
+    static let needsFullFFmpeg: Set<String> = ["mp4-av1", "webm", "webp-anim", "ogg"]
 
     func convert(_ job: ConversionJob) async throws -> [URL] {
         guard let route = route(for: job.inputFormat, output: job.output) else { throw ConversionError.unsupported(job.output.name) }
@@ -178,13 +182,16 @@ struct LocalToolAdapter: ConverterEngineProtocol {
 
     private func ffmpegArguments(_ job: ConversionJob) -> [String] {
         var args: [String] = []
+        // The embedded build has no x264: it uses Apple's hardware encoder instead.
+        let h264 = LocalTool.ffmpeg.isEmbedded ? ["-c:v", "h264_videotoolbox", "-q:v", "65", "-allow_sw", "1", "-pix_fmt", "yuv420p"]
+                                               : ["-c:v", "libx264", "-crf", "20", "-preset", "medium"]
         let scale = job.options.resolution == .original ? nil : "scale=-2:\(job.options.resolution.rawValue)"
         switch job.output.id {
-        case "mp4": args = ["-c:v", "libx264", "-crf", "20", "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-c:s", "mov_text", "-movflags", "+faststart"]
+        case "mp4": args = h264 + ["-c:a", "aac", "-b:a", "192k", "-c:s", "mov_text", "-movflags", "+faststart"]
         case "mp4-hevc": args = ["-c:v", "hevc_videotoolbox", "-q:v", "65", "-tag:v", "hvc1", "-c:a", "aac", "-c:s", "mov_text", "-movflags", "+faststart"]
         case "mp4-av1": args = ["-c:v", "libsvtav1", "-crf", "32", "-preset", "6", "-c:a", "aac", "-movflags", "+faststart"]
         case "webm": args = ["-c:v", "libvpx-vp9", "-crf", "32", "-b:v", "0", "-c:a", "libopus", "-c:s", "webvtt"]
-        case "mkv": args = ["-map", "0", "-c:v", "libx264", "-crf", "20", "-c:a", "aac", "-c:s", "copy"]
+        case "mkv": args = ["-map", "0"] + h264 + ["-c:a", "aac", "-c:s", "copy"]
         case "mov": args = ["-c:v", "h264_videotoolbox", "-q:v", "65", "-c:a", "aac", "-c:s", "mov_text"]
         case "avi": args = ["-c:v", "mpeg4", "-q:v", "3", "-c:a", "libmp3lame"]
         case "gif-anim": args = ["-vf", "fps=\(job.options.animationFPS),scale=\(job.options.maxPixelSize ?? 480):-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse", "-loop", "0"]

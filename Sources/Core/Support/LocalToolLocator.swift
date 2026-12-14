@@ -3,6 +3,7 @@ import Foundation
 /// Optional local command-line tools. They are looked up in the app bundle first
 /// (`Contents/Helpers`, for builds that embed them) and then in the standard install locations.
 /// They are always executed offline, as short-lived child processes, never as daemons.
+/// FFmpeg also has an embedded compact build, used when no full one is installed.
 enum LocalTool: String, CaseIterable, Identifiable, Sendable {
     case ffmpeg, ffprobe, pandoc, soffice
     case ebookConvert = "ebook-convert"
@@ -86,12 +87,17 @@ enum LocalTool: String, CaseIterable, Identifiable, Sendable {
     /// Resolved executable, or nil when the tool is not installed.
     var url: URL? { LocalToolCache.shared.resolve(self) }
     var isAvailable: Bool { url != nil }
+    /// True when the resolved executable is the compact one shipped inside the app.
+    var isEmbedded: Bool { url?.path(percentEncoded: false).hasPrefix(Bundle.main.bundlePath) ?? false }
 
     fileprivate func locate() -> URL? {
         var candidates = executableNames.map { Bundle.main.bundleURL.appending(path: "Contents/Helpers/\($0)").path(percentEncoded: false) }
         candidates += extraLocations
         for dir in ["/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin", NSHomeDirectory() + "/.local/bin"] {
             candidates += executableNames.map { dir + "/" + $0 }
+        }
+        if self == .ffmpeg || self == .ffprobe, let embedded = EmbeddedHelpers.tool(rawValue) {
+            candidates.append(embedded.path(percentEncoded: false))
         }
         return candidates.first { FileManager.default.isExecutableFile(atPath: $0) }.map { URL(filePath: $0) }
     }

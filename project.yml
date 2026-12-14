@@ -16,6 +16,12 @@ targets:
     sources:
       - path: Sources
       - path: Resources
+    postBuildScripts:
+      - name: Incorpora yt-dlp, FFmpeg e QuickJS
+        path: Tools/embed-helpers.sh
+        shell: /bin/zsh
+        basedOnDependencyAnalysis: false
+        showEnvVars: false
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.toolkit.suite
@@ -25,13 +31,13 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: ToolKit
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
-        INFOPLIST_KEY_NSHumanReadableCopyright: "Funziona interamente offline."
+        INFOPLIST_KEY_NSHumanReadableCopyright: "Usa Internet solo in Scarica video, quando lo chiedi tu."
         INFOPLIST_KEY_NSAccessibilityUsageDescription: "Serve solo per riconoscere le app che non rispondono."
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_IDENTITY: "Apple Development"
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: NO
-        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         DEAD_CODE_STRIPPING: YES
       configs:

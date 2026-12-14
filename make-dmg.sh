@@ -14,9 +14,10 @@ if [[ -n "$DEVELOPER_DIR" ]]; then
 fi
 SIGNING=()
 [[ -n "$DEVELOPMENT_TEAM" ]] && SIGNING=(DEVELOPMENT_TEAM="$DEVELOPMENT_TEAM")
+Tools/build-helpers.sh || exit 1   # embedded components; does nothing when already built
 xcodegen generate -q
 xcodebuild -project ToolKit.xcodeproj -scheme ToolKit -configuration Release \
-  -destination "generic/platform=macOS" -derivedDataPath build/Release -allowProvisioningUpdates "${SIGNING[@]}" build | grep -E "error:|BUILD" || true
+  -destination "generic/platform=macOS" -derivedDataPath build/Release -allowProvisioningUpdates "${SIGNING[@]}" build | grep -E "error:|^\*\* BUILD" || true
 APP=build/Release/Build/Products/Release/ToolKit.app
 codesign --verify --deep --strict "$APP"
 STAGE=$(mktemp -d)

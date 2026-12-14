@@ -37,13 +37,15 @@ struct OverviewView: View {
                         Divider()
                         quickAction("Converti un file", symbol: "arrow.triangle.2.circlepath", tool: .converter) {}
                         Divider()
+                        quickAction("Scarica un video", symbol: "arrow.down.circle", tool: .videoDownloader) {}
+                        Divider()
                         quickAction("Alleggerisci foto e documenti", symbol: "arrow.down.right.and.arrow.up.left", tool: .losslessCompressor) {}
                     }
                 }
                 SectionCard(title: "Efficienza", footer: "ToolKit lavora solo quando glielo chiedi: nessun processo resta attivo dopo la chiusura.") {
                     LabeledContent("Parallelismo attuale", value: budget.description)
                     LabeledContent("Core", value: "\(ThermalAwareTaskScheduler.performanceCores) prestazioni · \(ThermalAwareTaskScheduler.efficiencyCores) efficienza")
-                    LabeledContent("Rete", value: "Mai utilizzata (100% offline)")
+                    LabeledContent("Rete", value: "Solo in Scarica video, quando lo chiedi tu")
                 }
             }
             .padding(24)
@@ -398,7 +400,7 @@ struct PermissionsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 ToolHeader(tool: .permissions, trailing: AnyView(Button("Ricontrolla", systemImage: "arrow.clockwise") { p.refresh() }))
-                SectionCard(footer: "Necessario per analizzare Cestino, Mail, log di sistema e alcune cache. ToolKit non invia mai dati: funziona interamente offline.") {
+                SectionCard(footer: "Necessario per analizzare Cestino, Mail, log di sistema e alcune cache. ToolKit non invia i tuoi dati a nessuno: l'unico strumento che usa Internet è Scarica video.") {
                     permissionRow("Accesso completo al disco", symbol: "externaldrive.fill.badge.checkmark", granted: p.hasFullDiskAccess) { p.openFullDiskAccessSettings() }
                 }
                 SectionCard(footer: "Richiesto da macOS solo se scegli di rimuovere lingue o slice inutili dalle app di terze parti.") {
@@ -423,7 +425,7 @@ struct PermissionsView: View {
                                 .foregroundStyle(tool.isAvailable ? .green : .secondary)
                             Text(tool.displayName)
                             Spacer()
-                            Text(tool.isAvailable ? (tool.url?.path(percentEncoded: false) ?? "") : tool.installHint)
+                            Text(tool.isEmbedded ? "incluso in ToolKit" : tool.isAvailable ? (tool.url?.path(percentEncoded: false) ?? "") : tool.installHint)
                                 .font(.caption.monospaced()).foregroundStyle(.secondary).textSelection(.enabled)
                         }
                         .padding(.vertical, 2)

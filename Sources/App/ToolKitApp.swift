@@ -36,7 +36,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         #if DEBUG
-        MainActor.assumeIsolated { DebugSelfTest.runIfRequested() }
+        MainActor.assumeIsolated { DebugSelfTest.runIfRequested(); DebugDownloadTest.runIfRequested() }
         #endif
     }
 
@@ -44,6 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
 
     func applicationWillTerminate(_ notification: Notification) {
+        ProcessStreamer.terminateAll()   // an unfinished download must not outlive the app
         FileSystemPaths.purgeAllScratch()
     }
 }
@@ -64,6 +65,7 @@ final class AppModel {
     let archives: ArchiveViewModel
     let converter: ConverterViewModel
     let pdfTools: PDFToolsViewModel
+    let videoDownloader = VideoDownloadViewModel()
 
     init() {
         junk = JunkCleanerViewModel(gatekeeper: gatekeeper)

@@ -85,6 +85,7 @@ struct DetailRouter: View {
             case .archives: ArchiveView()
             case .converter: ConverterView()
             case .pdfTools: PDFToolsView()
+            case .videoDownloader: VideoDownloadView()
             case .permissions: PermissionsView()
             }
         }
