@@ -1,6 +1,6 @@
 # ToolKit
 
-Suite nativa macOS (Swift 6 + SwiftUI, macOS 15+) in un'unica finestra: Junk Cleaner, compressore lossless "in-place", convertitore universale offline e download di video da YouTube.
+Suite nativa macOS (Swift 6 + SwiftUI, macOS 15+) in un'unica finestra: Junk Cleaner, compressore lossless "in-place", convertitore universale offline, download di video da YouTube e selettore di colori.
 
 ## Architettura
 
@@ -70,6 +70,10 @@ Sources/
     VideoDownloader/    modelli e scelta delle tracce, VideoDownloader (yt-dlp), view model, vista
   UI/Components/  DropZone, FilePreviewRow, ProgressRingView, SectionCard, ConfirmationSheetView
 ```
+
+## Colori
+
+Ruota, tavolozza a esagoni e rettangolo saturazione/luminosità, più il contagocce di sistema per prendere un colore da qualsiasi punto dello schermo. Cursori HSB, RGB, HSL e CMYK, opacità, campo HEX/`rgb()`, armonie e colori recenti. Per ogni colore mostra HEX, RGB, HSB, HSL, HWB, CMYK, Lab, LCH, OKLab, OKLCH, XYZ, Display P3, luminanza, contrasto WCAG, temperatura, nome CSS più vicino e il codice per CSS, SwiftUI, NSColor e UIColor. Verifica delle formule: `ToolKit --selftest-colors` (solo Debug).
 
 ## Build
 

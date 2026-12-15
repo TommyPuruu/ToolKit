@@ -1,7 +1,7 @@
 import Foundation
 
 enum ToolCategory: String, CaseIterable, Identifiable {
-    case cleanup, compression, conversion, download, system
+    case cleanup, compression, conversion, download, design, system
 
     var id: String { rawValue }
 
@@ -11,6 +11,7 @@ enum ToolCategory: String, CaseIterable, Identifiable {
         case .compression: return "Compressione"
         case .conversion: return "Conversione"
         case .download: return "Download"
+        case .design: return "Design"
         case .system: return "Sistema"
         }
     }
@@ -23,6 +24,7 @@ enum Tool: String, CaseIterable, Identifiable, Hashable {
     case losslessCompressor, archives
     case converter, pdfTools
     case videoDownloader
+    case colorPicker
     case permissions
 
     var id: String { rawValue }
@@ -41,6 +43,7 @@ enum Tool: String, CaseIterable, Identifiable, Hashable {
         case .converter: return "Convertitore universale"
         case .pdfTools: return "Strumenti PDF"
         case .videoDownloader: return "Scarica video"
+        case .colorPicker: return "Colori"
         case .permissions: return "Privacy e permessi"
         }
     }
@@ -59,6 +62,7 @@ enum Tool: String, CaseIterable, Identifiable, Hashable {
         case .converter: return "Conversione offline tra centinaia di formati"
         case .pdfTools: return "Unisci, dividi e comprimi PDF"
         case .videoDownloader: return "Video, audio e sottotitoli da YouTube, nella qualità che scegli"
+        case .colorPicker: return "Ruota, esagoni, rettangolo e contagocce, con tutti i dati di ogni colore"
         case .permissions: return "Accesso completo al disco, Gestione app, Accessibilità"
         }
     }
@@ -77,6 +81,7 @@ enum Tool: String, CaseIterable, Identifiable, Hashable {
         case .converter: return "arrow.triangle.2.circlepath.circle.fill"
         case .pdfTools: return "doc.on.doc.fill"
         case .videoDownloader: return "arrow.down.circle.fill"
+        case .colorPicker: return "paintpalette.fill"
         case .permissions: return "hand.raised.fill"
         }
     }
@@ -88,6 +93,7 @@ enum Tool: String, CaseIterable, Identifiable, Hashable {
         case .losslessCompressor, .archives: return .compression
         case .converter, .pdfTools: return .conversion
         case .videoDownloader: return .download
+        case .colorPicker: return .design
         case .maintenance, .permissions: return .system
         }
     }
