@@ -32,7 +32,7 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: ToolKit
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
         INFOPLIST_KEY_NSHumanReadableCopyright: "Usa Internet solo in Scarica video, quando lo chiedi tu."
-        INFOPLIST_KEY_NSAccessibilityUsageDescription: "Serve solo per riconoscere le app che non rispondono."
+        INFOPLIST_KEY_NSAccessibilityUsageDescription: "Serve a riconoscere le app che non rispondono e a bloccare la tastiera in Pulizia."
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_IDENTITY: "Apple Development"
         ENABLE_HARDENED_RUNTIME: YES

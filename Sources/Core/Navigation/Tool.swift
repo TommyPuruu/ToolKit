@@ -25,7 +25,7 @@ enum Tool: String, CaseIterable, Identifiable, Hashable {
     case converter, pdfTools
     case videoDownloader
     case colorPicker
-    case permissions
+    case cleaningMode, permissions
 
     var id: String { rawValue }
 
@@ -44,6 +44,7 @@ enum Tool: String, CaseIterable, Identifiable, Hashable {
         case .pdfTools: return "Strumenti PDF"
         case .videoDownloader: return "Scarica video"
         case .colorPicker: return "Colori"
+        case .cleaningMode: return "Pulizia"
         case .permissions: return "Privacy e permessi"
         }
     }
@@ -63,6 +64,7 @@ enum Tool: String, CaseIterable, Identifiable, Hashable {
         case .pdfTools: return "Unisci, dividi e comprimi PDF"
         case .videoDownloader: return "Video, audio e sottotitoli da YouTube, nella qualità che scegli"
         case .colorPicker: return "Ruota, esagoni, rettangolo e contagocce, con tutti i dati di ogni colore"
+        case .cleaningMode: return "Blocca la tastiera mentre pulisci il Mac"
         case .permissions: return "Accesso completo al disco, Gestione app, Accessibilità"
         }
     }
@@ -82,6 +84,7 @@ enum Tool: String, CaseIterable, Identifiable, Hashable {
         case .pdfTools: return "doc.on.doc.fill"
         case .videoDownloader: return "arrow.down.circle.fill"
         case .colorPicker: return "paintpalette.fill"
+        case .cleaningMode: return "bubbles.and.sparkles.fill"
         case .permissions: return "hand.raised.fill"
         }
     }
@@ -94,7 +97,7 @@ enum Tool: String, CaseIterable, Identifiable, Hashable {
         case .converter, .pdfTools: return .conversion
         case .videoDownloader: return .download
         case .colorPicker: return .design
-        case .maintenance, .permissions: return .system
+        case .maintenance, .cleaningMode, .permissions: return .system
         }
     }
 

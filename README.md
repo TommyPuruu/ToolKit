@@ -75,6 +75,10 @@ Sources/
 
 Ruota, tavolozza a esagoni e rettangolo saturazione/luminosità, più il contagocce di sistema per prendere un colore da qualsiasi punto dello schermo. Cursori HSB, RGB, HSL e CMYK, opacità, campo HEX/`rgb()`, armonie e colori recenti. Per ogni colore mostra HEX, RGB, HSB, HSL, HWB, CMYK, Lab, LCH, OKLab, OKLCH, XYZ, Display P3, luminanza, contrasto WCAG, temperatura, nome CSS più vicino e il codice per CSS, SwiftUI, NSColor e UIColor. Verifica delle formule: `ToolKit --selftest-colors` (solo Debug).
 
+## Pulizia
+
+Per pulire fisicamente il Mac: blocca tutti i tasti (lettere, modificatori, tasti funzione, volume, luminosità e tasti multimediali) con un event tap di sistema e copre ogni schermo di nero o di bianco. Si sblocca tenendo premuto per 3 secondi il pulsante sullo schermo o allo scadere del timer di sicurezza; chiudendo l'app la tastiera torna subito attiva. Richiede il permesso Accessibilità. Verifica: `ToolKit --selftest-cleaning` (solo Debug).
+
 ## Build
 
 ```bash

@@ -36,7 +36,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         #if DEBUG
-        MainActor.assumeIsolated { DebugSelfTest.runIfRequested(); DebugDownloadTest.runIfRequested(); DebugColorTest.runIfRequested() }
+        MainActor.assumeIsolated { DebugSelfTest.runIfRequested(); DebugDownloadTest.runIfRequested(); DebugColorTest.runIfRequested(); DebugCleaningTest.runIfRequested() }
         #endif
     }
 
@@ -67,6 +67,7 @@ final class AppModel {
     let pdfTools: PDFToolsViewModel
     let videoDownloader = VideoDownloadViewModel()
     let colorPicker = ColorPickerViewModel()
+    let cleaning = CleaningModeController()
 
     init() {
         junk = JunkCleanerViewModel(gatekeeper: gatekeeper)

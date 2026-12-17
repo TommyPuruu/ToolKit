@@ -406,7 +406,7 @@ struct PermissionsView: View {
                 SectionCard(footer: "Richiesto da macOS solo se scegli di rimuovere lingue o slice inutili dalle app di terze parti.") {
                     permissionRow("Gestione app", symbol: "app.badge.checkmark", granted: nil) { p.openAppManagementSettings() }
                 }
-                SectionCard(footer: "Facoltativo: serve solo a riconoscere le app che non rispondono.") {
+                SectionCard(footer: "Facoltativo: serve a riconoscere le app che non rispondono e a bloccare la tastiera in Pulizia.") {
                     permissionRow("Accessibilità", symbol: "accessibility", granted: p.hasAccessibility) { p.openAccessibilitySettings() }
                 }
                 SectionCard(title: "Regole di sicurezza sempre attive") {
