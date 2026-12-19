@@ -21,6 +21,7 @@ LOG=$(mktemp)
 xcodebuild -project ToolKit.xcodeproj -scheme ToolKit -configuration Release \
   -destination "generic/platform=macOS" -derivedDataPath build.noindex/Release -allowProvisioningUpdates "${SIGNING[@]}" build > "$LOG" 2>&1 || { grep -E "error:|^\*\* BUILD" "$LOG"; exit 1; }
 grep -E "^\*\* BUILD" "$LOG"; rm -f "$LOG"
+touch "$APP"   # a new date, or macOS keeps showing the icon of the previous version from its cache
 codesign --verify --deep --strict "$APP"
 STAGE=$(mktemp -d)
 cp -R "$APP" "$STAGE/"
