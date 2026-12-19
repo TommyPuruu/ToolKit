@@ -62,165 +62,70 @@
               }
             }
           },
-          "opacity-specializations": [
-            {
-              "value": 0.7
-            },
-            {
-              "appearance": "dark",
-              "value": 0.32
-            }
-          ]
+          "opacity": 0.5
         },
         {
           "name": "crossing-light",
           "image-name": "crossing-light.svg",
           "glass": false,
-          "opacity-specializations": [
-            {
-              "value": 1
-            },
-            {
-              "appearance": "dark",
-              "value": 0.62
-            }
-          ]
+          "opacity": 0.8
         },
         {
           "name": "crossing-edges",
           "image-name": "crossing-edges.svg",
           "glass": false,
-          "fill-specializations": [
-            {
-              "value": {
-                "solid": "display-p3:1.00000,1.00000,1.00000,1.00000"
-              }
-            },
-            {
-              "appearance": "dark",
-              "value": {
-                "solid": "display-p3:0.91373,0.78431,1.00000,1.00000"
-              }
-            }
-          ],
-          "opacity-specializations": [
-            {
-              "value": 0.35
-            },
-            {
-              "appearance": "dark",
-              "value": 0.27999999999999997
-            }
-          ]
+          "fill": {
+            "solid": "display-p3:1.00000,1.00000,1.00000,1.00000"
+          },
+          "opacity": 0.35
         },
         {
           "name": "crossing",
           "image-name": "crossing.svg",
           "glass": true,
-          "fill-specializations": [
-            {
-              "value": {
-                "linear-gradient": [
-                  "display-p3:0.62745,0.41961,1.00000,0.50000",
-                  "display-p3:0.47843,0.23922,1.00000,0.50000"
-                ],
-                "orientation": {
-                  "start": {
-                    "x": 0.5,
-                    "y": 0
-                  },
-                  "stop": {
-                    "x": 0.5,
-                    "y": 1
-                  }
-                }
-              }
-            },
-            {
-              "appearance": "dark",
-              "value": {
-                "linear-gradient": [
-                  "display-p3:0.60392,0.36078,1.00000,0.50000",
-                  "display-p3:0.41569,0.18431,0.87843,0.50000"
-                ],
-                "orientation": {
-                  "start": {
-                    "x": 0.5,
-                    "y": 0
-                  },
-                  "stop": {
-                    "x": 0.5,
-                    "y": 1
-                  }
-                }
+          "fill": {
+            "linear-gradient": [
+              "display-p3:0.62745,0.31373,0.90980,0.60000",
+              "display-p3:0.47843,0.21961,0.84706,0.60000"
+            ],
+            "orientation": {
+              "start": {
+                "x": 0.5,
+                "y": 0
+              },
+              "stop": {
+                "x": 0.5,
+                "y": 1
               }
             }
-          ]
+          }
         },
         {
           "name": "wrench",
           "image-name": "wrench.svg",
           "glass": true,
-          "fill-specializations": [
-            {
-              "value": {
-                "linear-gradient": [
-                  "display-p3:0.23529,0.76863,1.00000,0.60000",
-                  "display-p3:0.12157,0.35686,1.00000,0.60000"
-                ],
-                "orientation": {
-                  "start": {
-                    "x": 0.5,
-                    "y": 0
-                  },
-                  "stop": {
-                    "x": 0.5,
-                    "y": 1
-                  }
-                }
-              }
-            },
-            {
-              "appearance": "dark",
-              "value": {
-                "linear-gradient": [
-                  "display-p3:0.16471,0.61176,0.85490,0.70000",
-                  "display-p3:0.10196,0.26275,0.73725,0.70000"
-                ],
-                "orientation": {
-                  "start": {
-                    "x": 0.5,
-                    "y": 0
-                  },
-                  "stop": {
-                    "x": 0.5,
-                    "y": 1
-                  }
-                }
+          "fill": {
+            "linear-gradient": [
+              "display-p3:0.18039,0.60784,1.00000,0.88000",
+              "display-p3:0.05882,0.38431,0.94118,0.88000"
+            ],
+            "orientation": {
+              "start": {
+                "x": 0.5,
+                "y": 0
+              },
+              "stop": {
+                "x": 0.5,
+                "y": 1
               }
             }
-          ]
+          }
         }
       ],
       "shadow": {
         "kind": "none",
         "opacity": 0
       },
-      "translucency-specializations": [
-        {
-          "value": {
-            "enabled": true,
-            "value": 0.5
-          }
-        },
-        {
-          "appearance": "dark",
-          "value": {
-            "enabled": true,
-            "value": 0.35
-          }
-        }
-      ],
       "specular": "inside",
       "lighting": "individual",
       "blur-material": 0.25,
@@ -228,6 +133,10 @@
         "enabled": true,
         "strength": 0.9,
         "depth": 0.4
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.2
       }
     },
     {
@@ -253,56 +162,22 @@
               }
             }
           },
-          "opacity-specializations": [
-            {
-              "value": 0.7
-            },
-            {
-              "appearance": "dark",
-              "value": 0.32
-            }
-          ]
+          "opacity": 0.5
         },
         {
           "name": "wrench-light",
           "image-name": "wrench-light.svg",
           "glass": false,
-          "fill-specializations": [
-            {
-              "value": {
-                "solid": "display-p3:0.03922,0.40000,1.00000,1.00000"
-              }
-            },
-            {
-              "appearance": "dark",
-              "value": {
-                "solid": "display-p3:0.10980,0.43922,0.85490,1.00000"
-              }
-            }
-          ],
-          "opacity-specializations": [
-            {
-              "value": 0.9
-            },
-            {
-              "appearance": "dark",
-              "value": 1
-            }
-          ]
+          "fill": {
+            "solid": "display-p3:0.11373,0.49020,1.00000,1.00000"
+          },
+          "opacity": 0.7
         },
         {
           "name": "crossing-shadow",
           "image-name": "crossing-shadow.svg",
           "glass": false,
-          "opacity-specializations": [
-            {
-              "value": 0.6
-            },
-            {
-              "appearance": "dark",
-              "value": 0.9
-            }
-          ]
+          "opacity": 0.6
         }
       ],
       "shadow": {
@@ -322,66 +197,28 @@
           "name": "screwdriver",
           "image-name": "screwdriver.svg",
           "glass": true,
-          "fill-specializations": [
-            {
-              "value": {
-                "linear-gradient": [
-                  "display-p3:1.00000,0.37255,0.75294,0.60000",
-                  "display-p3:1.00000,0.29020,0.31373,0.60000"
-                ],
-                "orientation": {
-                  "start": {
-                    "x": 0.5,
-                    "y": 0
-                  },
-                  "stop": {
-                    "x": 0.5,
-                    "y": 1
-                  }
-                }
-              }
-            },
-            {
-              "appearance": "dark",
-              "value": {
-                "linear-gradient": [
-                  "display-p3:0.80000,0.27059,0.57255,0.70000",
-                  "display-p3:0.70588,0.17255,0.27451,0.70000"
-                ],
-                "orientation": {
-                  "start": {
-                    "x": 0.5,
-                    "y": 0
-                  },
-                  "stop": {
-                    "x": 0.5,
-                    "y": 1
-                  }
-                }
+          "fill": {
+            "linear-gradient": [
+              "display-p3:1.00000,0.32941,0.28235,0.88000",
+              "display-p3:0.85098,0.10196,0.14902,0.88000"
+            ],
+            "orientation": {
+              "start": {
+                "x": 0.5,
+                "y": 0
+              },
+              "stop": {
+                "x": 0.5,
+                "y": 1
               }
             }
-          ]
+          }
         }
       ],
       "shadow": {
         "kind": "none",
         "opacity": 0
       },
-      "translucency-specializations": [
-        {
-          "value": {
-            "enabled": true,
-            "value": 0.5
-          }
-        },
-        {
-          "appearance": "dark",
-          "value": {
-            "enabled": true,
-            "value": 0.35
-          }
-        }
-      ],
       "specular": "inside",
       "lighting": "individual",
       "blur-material": 0.25,
@@ -389,6 +226,10 @@
         "enabled": true,
         "strength": 0.9,
         "depth": 0.4
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.2
       }
     },
     {
@@ -398,28 +239,10 @@
           "name": "screwdriver-light",
           "image-name": "screwdriver-light.svg",
           "glass": false,
-          "fill-specializations": [
-            {
-              "value": {
-                "solid": "display-p3:1.00000,0.16471,0.49804,1.00000"
-              }
-            },
-            {
-              "appearance": "dark",
-              "value": {
-                "solid": "display-p3:0.86275,0.24706,0.40784,1.00000"
-              }
-            }
-          ],
-          "opacity-specializations": [
-            {
-              "value": 0.9
-            },
-            {
-              "appearance": "dark",
-              "value": 1
-            }
-          ]
+          "fill": {
+            "solid": "display-p3:0.96078,0.17255,0.18824,1.00000"
+          },
+          "opacity": 0.7
         },
         {
           "name": "wrench-glow",

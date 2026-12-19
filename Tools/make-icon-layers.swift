@@ -89,7 +89,7 @@ func glow(_ path: CGPath, degrees: CGFloat, color: String) -> String {
     return "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\">\(rings.joined())</svg>\n"
 }
 try glow(wrench, degrees: 45, color: "#2A80FF").write(to: out.appending(path: "wrench-glow.svg"), atomically: true, encoding: .utf8)
-try glow(driver, degrees: -45, color: "#FF4A80").write(to: out.appending(path: "screwdriver-glow.svg"), atomically: true, encoding: .utf8)
+try glow(driver, degrees: -45, color: "#FF3B3B").write(to: out.appending(path: "screwdriver-glow.svg"), atomically: true, encoding: .utf8)
 
 // Where the tools cross. The wrench's inner light opens up so the screwdriver shows through the glass,
 // a lens of its own catches the light there, and the wrench casts a soft contact shadow.
@@ -108,13 +108,13 @@ let shadowRings = (0..<14).map { i -> String in
 }
 try "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\">\(shadowRings.joined())</svg>\n"
     .write(to: out.appending(path: "crossing-shadow.svg"), atomically: true, encoding: .utf8)
-/// Light gathered by the lens: pink entering from the screwdriver's side, blue from the wrench's, a bright spot where they mix.
+/// Light gathered by the lens: red entering from the screwdriver's side, blue from the wrench's, a bright spot where they mix.
 let lensPath = svg(soften(shrink(crossing, 4), inner: 0.5, outer: 10), degrees: 0).components(separatedBy: " d=\"")[1].components(separatedBy: "\"")[0]
 try """
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs>
-<radialGradient id="p" gradientUnits="userSpaceOnUse" cx="452" cy="452" r="105"><stop offset="0" stop-color="#FF6FC8" stop-opacity="0.95"/><stop offset="1" stop-color="#FF6FC8" stop-opacity="0"/></radialGradient>
-<radialGradient id="r" gradientUnits="userSpaceOnUse" cx="578" cy="578" r="95"><stop offset="0" stop-color="#FF4F93" stop-opacity="0.9"/><stop offset="1" stop-color="#FF4F93" stop-opacity="0"/></radialGradient>
-<radialGradient id="w" gradientUnits="userSpaceOnUse" cx="500" cy="492" r="62"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/><stop offset="0.45" stop-color="#E7CCFF" stop-opacity="0.4"/><stop offset="1" stop-color="#E7CCFF" stop-opacity="0"/></radialGradient>
+<radialGradient id="p" gradientUnits="userSpaceOnUse" cx="452" cy="452" r="105"><stop offset="0" stop-color="#FF6A6A" stop-opacity="0.95"/><stop offset="1" stop-color="#FF6A6A" stop-opacity="0"/></radialGradient>
+<radialGradient id="r" gradientUnits="userSpaceOnUse" cx="578" cy="578" r="95"><stop offset="0" stop-color="#FF4040" stop-opacity="0.9"/><stop offset="1" stop-color="#FF4040" stop-opacity="0"/></radialGradient>
+<radialGradient id="w" gradientUnits="userSpaceOnUse" cx="500" cy="492" r="62"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/><stop offset="0.45" stop-color="#F3CCF0" stop-opacity="0.4"/><stop offset="1" stop-color="#F3CCF0" stop-opacity="0"/></radialGradient>
 </defs><path fill="url(#p)" d="\(lensPath)"/><path fill="url(#r)" d="\(lensPath)"/><path fill="url(#w)" d="\(lensPath)"/></svg>
 
 """.write(to: out.appending(path: "crossing-light.svg"), atomically: true, encoding: .utf8)
