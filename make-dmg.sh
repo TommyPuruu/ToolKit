@@ -16,9 +16,11 @@ SIGNING=()
 [[ -n "$DEVELOPMENT_TEAM" ]] && SIGNING=(DEVELOPMENT_TEAM="$DEVELOPMENT_TEAM")
 Tools/build-helpers.sh || exit 1   # embedded components; does nothing when already built
 xcodegen generate -q
-xcodebuild -project ToolKit.xcodeproj -scheme ToolKit -configuration Release \
-  -destination "generic/platform=macOS" -derivedDataPath build.noindex/Release -allowProvisioningUpdates "${SIGNING[@]}" build | grep -E "error:|^\*\* BUILD" || true
 APP=build.noindex/Release/Build/Products/Release/ToolKit.app
+LOG=$(mktemp)
+xcodebuild -project ToolKit.xcodeproj -scheme ToolKit -configuration Release \
+  -destination "generic/platform=macOS" -derivedDataPath build.noindex/Release -allowProvisioningUpdates "${SIGNING[@]}" build > "$LOG" 2>&1 || { grep -E "error:|^\*\* BUILD" "$LOG"; exit 1; }
+grep -E "^\*\* BUILD" "$LOG"; rm -f "$LOG"
 codesign --verify --deep --strict "$APP"
 STAGE=$(mktemp -d)
 cp -R "$APP" "$STAGE/"

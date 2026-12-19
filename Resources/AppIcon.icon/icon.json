@@ -4,7 +4,7 @@
       "value": {
         "linear-gradient": [
           "display-p3:1.00000,1.00000,1.00000,1.00000",
-          "display-p3:0.91373,0.92549,0.94902,1.00000"
+          "display-p3:0.89412,0.90980,0.94118,1.00000"
         ],
         "orientation": {
           "start": {
@@ -40,79 +40,38 @@
   ],
   "groups": [
     {
-      "name": "Incrocio",
+      "name": "Chiave",
       "layers": [
         {
-          "name": "crossing",
-          "image-name": "crossing.svg",
+          "name": "wrench-shine",
+          "image-name": "wrench-shine.svg",
           "glass": false,
-          "fill-specializations": [
-            {
-              "value": {
-                "linear-gradient": [
-                  "display-p3:0.56078,0.41961,1.00000,1.00000",
-                  "display-p3:0.47843,0.36078,1.00000,1.00000"
-                ],
-                "orientation": {
-                  "start": {
-                    "x": 0.5,
-                    "y": 0
-                  },
-                  "stop": {
-                    "x": 0.5,
-                    "y": 1
-                  }
-                }
+          "fill": {
+            "linear-gradient": [
+              "display-p3:1.00000,1.00000,1.00000,1.00000",
+              "display-p3:1.00000,1.00000,1.00000,1.00000"
+            ],
+            "orientation": {
+              "start": {
+                "x": 0.5,
+                "y": 0
+              },
+              "stop": {
+                "x": 0.5,
+                "y": 1
               }
+            }
+          },
+          "opacity-specializations": [
+            {
+              "value": 0.7
             },
             {
               "appearance": "dark",
-              "value": {
-                "linear-gradient": [
-                  "display-p3:0.71765,0.60784,1.00000,1.00000",
-                  "display-p3:0.61176,0.49020,1.00000,1.00000"
-                ],
-                "orientation": {
-                  "start": {
-                    "x": 0.5,
-                    "y": 0
-                  },
-                  "stop": {
-                    "x": 0.5,
-                    "y": 1
-                  }
-                }
-              }
+              "value": 0.45
             }
-          ],
-          "opacity": 0.85
-        }
-      ],
-      "shadow": {
-        "kind": "none",
-        "opacity": 0
-      },
-      "translucency-specializations": [
-        {
-          "value": {
-            "enabled": false,
-            "value": 0.5
-          }
+          ]
         },
-        {
-          "appearance": "dark",
-          "value": {
-            "enabled": false,
-            "value": 0.3
-          }
-        }
-      ],
-      "specular": false,
-      "lighting": "individual"
-    },
-    {
-      "name": "Chiave",
-      "layers": [
         {
           "name": "wrench",
           "image-name": "wrench.svg",
@@ -121,8 +80,8 @@
             {
               "value": {
                 "linear-gradient": [
-                  "display-p3:0.29804,0.78824,1.00000,1.00000",
-                  "display-p3:0.18431,0.41961,1.00000,1.00000"
+                  "display-p3:0.23529,0.76863,1.00000,0.60000",
+                  "display-p3:0.12157,0.35686,1.00000,0.60000"
                 ],
                 "orientation": {
                   "start": {
@@ -140,8 +99,8 @@
               "appearance": "dark",
               "value": {
                 "linear-gradient": [
-                  "display-p3:0.30980,0.81569,1.00000,1.00000",
-                  "display-p3:0.18431,0.43529,1.00000,1.00000"
+                  "display-p3:0.48235,0.89020,1.00000,0.65000",
+                  "display-p3:0.29804,0.52549,1.00000,0.65000"
                 ],
                 "orientation": {
                   "start": {
@@ -159,8 +118,8 @@
         }
       ],
       "shadow": {
-        "kind": "layer-color",
-        "opacity": 0.5
+        "kind": "none",
+        "opacity": 0
       },
       "translucency-specializations": [
         {
@@ -173,12 +132,89 @@
           "appearance": "dark",
           "value": {
             "enabled": true,
-            "value": 0.3
+            "value": 0.35
           }
         }
       ],
-      "specular": true,
-      "lighting": "individual"
+      "specular": "inside",
+      "lighting": "individual",
+      "blur-material": 0.25,
+      "refractivity": {
+        "enabled": true,
+        "strength": 0.9,
+        "depth": 0.4
+      }
+    },
+    {
+      "name": "Luce chiave e riflesso cacciavite",
+      "layers": [
+        {
+          "name": "screwdriver-shine",
+          "image-name": "screwdriver-shine.svg",
+          "glass": false,
+          "fill": {
+            "linear-gradient": [
+              "display-p3:1.00000,1.00000,1.00000,1.00000",
+              "display-p3:1.00000,1.00000,1.00000,1.00000"
+            ],
+            "orientation": {
+              "start": {
+                "x": 0.5,
+                "y": 0
+              },
+              "stop": {
+                "x": 0.5,
+                "y": 1
+              }
+            }
+          },
+          "opacity-specializations": [
+            {
+              "value": 0.7
+            },
+            {
+              "appearance": "dark",
+              "value": 0.45
+            }
+          ]
+        },
+        {
+          "name": "wrench-light",
+          "image-name": "wrench-light.svg",
+          "glass": false,
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "display-p3:0.03922,0.40000,1.00000,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "display-p3:0.65882,0.94118,1.00000,1.00000"
+              }
+            }
+          ],
+          "opacity-specializations": [
+            {
+              "value": 0.9
+            },
+            {
+              "appearance": "dark",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "none",
+        "opacity": 0
+      },
+      "specular": "off",
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
     },
     {
       "name": "Cacciavite",
@@ -191,8 +227,8 @@
             {
               "value": {
                 "linear-gradient": [
-                  "display-p3:1.00000,0.43529,0.76863,1.00000",
-                  "display-p3:1.00000,0.35294,0.37255,1.00000"
+                  "display-p3:1.00000,0.37255,0.75294,0.60000",
+                  "display-p3:1.00000,0.29020,0.31373,0.60000"
                 ],
                 "orientation": {
                   "start": {
@@ -210,8 +246,8 @@
               "appearance": "dark",
               "value": {
                 "linear-gradient": [
-                  "display-p3:1.00000,0.43529,0.76863,1.00000",
-                  "display-p3:1.00000,0.35294,0.37255,1.00000"
+                  "display-p3:1.00000,0.56078,0.83922,0.65000",
+                  "display-p3:1.00000,0.45490,0.40784,0.65000"
                 ],
                 "orientation": {
                   "start": {
@@ -229,8 +265,8 @@
         }
       ],
       "shadow": {
-        "kind": "layer-color",
-        "opacity": 0.5
+        "kind": "none",
+        "opacity": 0
       },
       "translucency-specializations": [
         {
@@ -243,12 +279,87 @@
           "appearance": "dark",
           "value": {
             "enabled": true,
-            "value": 0.3
+            "value": 0.35
           }
         }
       ],
-      "specular": true,
-      "lighting": "individual"
+      "specular": "inside",
+      "lighting": "individual",
+      "blur-material": 0.25,
+      "refractivity": {
+        "enabled": true,
+        "strength": 0.9,
+        "depth": 0.4
+      }
+    },
+    {
+      "name": "Luce cacciavite e aloni",
+      "layers": [
+        {
+          "name": "screwdriver-light",
+          "image-name": "screwdriver-light.svg",
+          "glass": false,
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "display-p3:1.00000,0.16471,0.49804,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "display-p3:1.00000,0.78824,0.90196,1.00000"
+              }
+            }
+          ],
+          "opacity-specializations": [
+            {
+              "value": 0.9
+            },
+            {
+              "appearance": "dark",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "name": "wrench-glow",
+          "image-name": "wrench-glow.svg",
+          "glass": false,
+          "opacity-specializations": [
+            {
+              "value": 0.45
+            },
+            {
+              "appearance": "dark",
+              "value": 0.6
+            }
+          ]
+        },
+        {
+          "name": "screwdriver-glow",
+          "image-name": "screwdriver-glow.svg",
+          "glass": false,
+          "opacity-specializations": [
+            {
+              "value": 0.45
+            },
+            {
+              "appearance": "dark",
+              "value": 0.6
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "none",
+        "opacity": 0
+      },
+      "specular": "off",
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
     }
   ],
   "supported-platforms": {

@@ -4,7 +4,7 @@
 import CoreGraphics
 import Foundation
 
-let extent: CGFloat = 345          // half size of the square both tools fill, on a 1024 canvas
+let extent: CGFloat = 360          // half size of the square both tools fill, on a 1024 canvas
 let q = CGFloat(2).squareRoot()
 func reach(_ r: CGFloat) -> CGFloat { (extent - r) * q }   // axis distance of a round end of radius r
 func circle(_ y: CGFloat, _ r: CGFloat) -> CGPath { CGPath(ellipseIn: CGRect(x: -r, y: y - r, width: 2 * r, height: 2 * r), transform: nil) }
@@ -18,17 +18,17 @@ func shrink(_ p: CGPath, _ k: CGFloat) -> CGPath { p.subtracting(ring(p, k)) }
 func soften(_ p: CGPath, inner: CGFloat, outer: CGFloat) -> CGPath { grow(shrink(shrink(grow(p, inner), inner), outer), outer) }
 
 // Wrench: open jaw at the top (y negative = up), round tail.
-let headR: CGFloat = 146, tailR: CGFloat = 62
+let headR: CGFloat = 168, tailR: CGFloat = 82
 let headY = -reach(headR)
 var wrench = circle(headY, headR).union(bar(tailR, headY, reach(tailR) + tailR, tailR))
-wrench = wrench.subtracting(bar(56, headY - 400, headY + 40, 56))
-wrench = soften(wrench, inner: 34, outer: 14)
+wrench = wrench.subtracting(bar(62, headY - 400, headY + 40, 62))
+wrench = soften(wrench, inner: 40, outer: 24)
 
 // Screwdriver: flat blade at the top, thick round handle.
-let gripR: CGFloat = 84
-let tipHalf: CGFloat = 54, tipRound: CGFloat = 14
+let gripR: CGFloat = 100
+let tipHalf: CGFloat = 72, tipRound: CGFloat = 26
 let tipY = -((extent - tipRound) * q + 2 * tipRound - tipHalf)
-var driver = bar(tipHalf, tipY, tipY + 104, tipRound).union(bar(40, tipY + 50, 130, 10))
+var driver = bar(tipHalf, tipY, tipY + 104, tipRound).union(bar(54, tipY + 50, 130, 10))
 driver = driver.union(bar(gripR, 70, reach(gripR) + gripR, gripR))
 driver = shrink(grow(driver, 26), 26)   // only inner corners: the outer ones are already round
 
@@ -55,7 +55,38 @@ func svg(_ path: CGPath, degrees: CGFloat) -> String {
 let out = URL(fileURLWithPath: CommandLine.arguments[1])
 try svg(wrench, degrees: 45).write(to: out.appending(path: "wrench.svg"), atomically: true, encoding: .utf8)
 try svg(driver, degrees: -45).write(to: out.appending(path: "screwdriver.svg"), atomically: true, encoding: .utf8)
-// Where the tools cross: a layer of its own, so the mixed colour can be chosen.
+// Light inside the glass: nested insets of each tool, fading towards the edge. The glass above refracts them.
+func core(_ path: CGPath, degrees: CGFloat, deepest: CGFloat) -> String {
+    let steps = 14
+    let rings = (1...steps).map { i -> String in
+        let full = svg(shrink(path, 10 + (deepest - 10) * CGFloat(i) / CGFloat(steps)), degrees: degrees)
+        let d = full.components(separatedBy: " d=\"")[1].components(separatedBy: "\"")[0]
+        return "<path fill=\"#FFFFFF\" fill-opacity=\"0.11\" d=\"\(d)\"/>"
+    }
+    return "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\">\(rings.joined())</svg>\n"
+}
+try core(wrench, degrees: 45, deepest: 74).write(to: out.appending(path: "wrench-light.svg"), atomically: true, encoding: .utf8)
+try core(driver, degrees: -45, deepest: 84).write(to: out.appending(path: "screwdriver-light.svg"), atomically: true, encoding: .utf8)
 func turned(_ p: CGPath, _ degrees: CGFloat) -> CGPath { var t = CGAffineTransform(rotationAngle: degrees * .pi / 180); return p.copy(using: &t)! }
-let crossing = turned(wrench, 45).intersection(turned(driver, -45))
-try svg(crossing, degrees: 0).write(to: out.appending(path: "crossing.svg"), atomically: true, encoding: .utf8)
+// Reflection on the surface: the sliver of each tool's inset that faces the light (top of the icon).
+func shine(_ path: CGPath, degrees: CGFloat) -> String {
+    let inset = shrink(turned(path, degrees), 17)
+    var shift = CGAffineTransform(translationX: 0, y: 15)
+    let sliver = soften(inset.subtracting(inset.copy(using: &shift)!), inner: 0.5, outer: 3)
+    return svg(sliver, degrees: 0)
+}
+try shine(wrench, degrees: 45).write(to: out.appending(path: "wrench-shine.svg"), atomically: true, encoding: .utf8)
+try shine(driver, degrees: -45).write(to: out.appending(path: "screwdriver-shine.svg"), atomically: true, encoding: .utf8)
+// Coloured glow under each tool. Drawn here because the automatic layer shadow leaves a thin seam
+// across refracting glass. The colour is in the SVG: a layer fill would discard the fading.
+func glow(_ path: CGPath, degrees: CGFloat, color: String) -> String {
+    var t = CGAffineTransform(translationX: 0, y: 16)
+    let base = turned(path, degrees).copy(using: &t)!
+    let rings = (0..<18).map { i -> String in
+        let d = svg(grow(base, 40 - CGFloat(i) * 2.2), degrees: 0).components(separatedBy: " d=\"")[1].components(separatedBy: "\"")[0]
+        return "<path fill=\"\(color)\" fill-opacity=\"\(String(format: "%.3f", 0.008 + 0.0022 * Double(i)))\" d=\"\(d)\"/>"
+    }
+    return "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\">\(rings.joined())</svg>\n"
+}
+try glow(wrench, degrees: 45, color: "#2A80FF").write(to: out.appending(path: "wrench-glow.svg"), atomically: true, encoding: .utf8)
+try glow(driver, degrees: -45, color: "#FF4A80").write(to: out.appending(path: "screwdriver-glow.svg"), atomically: true, encoding: .utf8)
