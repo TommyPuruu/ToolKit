@@ -1,10 +1,40 @@
 # ToolKit
 
-Suite nativa macOS (Swift 6 + SwiftUI, macOS 15+) in un'unica finestra: Junk Cleaner, compressore lossless "in-place", convertitore universale offline, vettorializzazione di immagini, download di video da YouTube e selettore di colori.
+<p align="center">
+  <img src="docs/icon-light.png" width="180" alt="Icona di ToolKit, aspetto chiaro">
+  <img src="docs/icon-dark.png" width="180" alt="Icona di ToolKit, aspetto scuro">
+</p>
 
-## Scarica
+<p align="center">
+  <a href="https://github.com/TommyPuruu/ToolKit/releases/latest/download/ToolKit.dmg"><b>Scarica ToolKit per macOS (DMG)</b></a><br>
+  macOS 15 o successivo · Apple Silicon e Intel
+</p>
 
-**[⬇ Scarica ToolKit.dmg](https://github.com/TommyPuruu/ToolKit/releases/latest/download/ToolKit.dmg)** · macOS 15 o successivo, Apple Silicon e Intel · [tutte le versioni](https://github.com/TommyPuruu/ToolKit/releases)
+**ToolKit** è un'app nativa per macOS che riunisce in un'unica finestra gli strumenti che di solito richiedono tante app diverse: pulisce il Mac, alleggerisce i file, converte fra **219 formati**, trasforma le immagini in vettoriale, scarica video e analizza i colori.
+
+Lavora **sul tuo Mac, senza caricare i tuoi file da nessuna parte**: Internet serve solo per scaricare i video. Prima di eliminare o modificare qualcosa ti mostra sempre cosa farà e aspetta la tua conferma, e quando la chiudi non resta nessun processo attivo. Scritta in Swift 6 e SwiftUI.
+
+<p align="center">
+  <img src="docs/vettoriale.png" width="80%" alt="Da foto a vettoriale: confronto fra originale e risultato">
+  <img src="docs/convertitore.png" width="49%" alt="Convertitore universale">
+  <img src="docs/colori.png" width="49%" alt="Colori: ruota, valori e armonie">
+</p>
+
+## Cosa fa
+
+| | |
+|---|---|
+| **Pulizia** | Trova cache, log, residui di Xcode, allegati di Mail, cestini e file grandi o vecchi. Elimina solo ciò che confermi. |
+| **Alleggerimento** | Riduce foto, PDF, documenti, audio e video senza perdita di qualità, mantenendo il formato originale. |
+| **Archivi** | Crea ed estrae ZIP, 7Z, TAR, DMG, ISO e altri. |
+| **Convertitore** | Immagini, video, audio, documenti, ebook, dati, 3D e altro. Gli originali non vengono mai modificati; alcuni formati specialistici richiedono strumenti esterni gratuiti. |
+| **Da foto a vettoriale** | Trasforma foto, loghi e disegni in SVG, PDF o EPS. |
+| **PDF** | Unisce, divide e comprime. |
+| **Scarica video** | Video, audio e sottotitoli da YouTube, nella qualità che scegli. Tutto incluso, niente da installare. |
+| **Colori** | Ruota, esagoni, contagocce, armonie e ogni valore del colore, da HEX a OKLCH. |
+| **Sistema** | Memoria e processi, e il blocco della tastiera per pulire fisicamente il Mac. |
+
+## Installazione
 
 Apri il DMG e trascina ToolKit in Applicazioni. L'app non è autenticata da Apple: al primo avvio macOS la blocca. Vai in Impostazioni di Sistema › Privacy e sicurezza e premi «Apri comunque».
 
