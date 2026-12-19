@@ -68,7 +68,92 @@
             },
             {
               "appearance": "dark",
-              "value": 0.45
+              "value": 0.32
+            }
+          ]
+        },
+        {
+          "name": "crossing-light",
+          "image-name": "crossing-light.svg",
+          "glass": false,
+          "opacity-specializations": [
+            {
+              "value": 1
+            },
+            {
+              "appearance": "dark",
+              "value": 0.62
+            }
+          ]
+        },
+        {
+          "name": "crossing-edges",
+          "image-name": "crossing-edges.svg",
+          "glass": false,
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "display-p3:1.00000,1.00000,1.00000,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "display-p3:0.91373,0.78431,1.00000,1.00000"
+              }
+            }
+          ],
+          "opacity-specializations": [
+            {
+              "value": 0.35
+            },
+            {
+              "appearance": "dark",
+              "value": 0.27999999999999997
+            }
+          ]
+        },
+        {
+          "name": "crossing",
+          "image-name": "crossing.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "value": {
+                "linear-gradient": [
+                  "display-p3:0.62745,0.41961,1.00000,0.50000",
+                  "display-p3:0.47843,0.23922,1.00000,0.50000"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0.5,
+                    "y": 0
+                  },
+                  "stop": {
+                    "x": 0.5,
+                    "y": 1
+                  }
+                }
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "linear-gradient": [
+                  "display-p3:0.60392,0.36078,1.00000,0.50000",
+                  "display-p3:0.41569,0.18431,0.87843,0.50000"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0.5,
+                    "y": 0
+                  },
+                  "stop": {
+                    "x": 0.5,
+                    "y": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -99,8 +184,8 @@
               "appearance": "dark",
               "value": {
                 "linear-gradient": [
-                  "display-p3:0.48235,0.89020,1.00000,0.65000",
-                  "display-p3:0.29804,0.52549,1.00000,0.65000"
+                  "display-p3:0.16471,0.61176,0.85490,0.70000",
+                  "display-p3:0.10196,0.26275,0.73725,0.70000"
                 ],
                 "orientation": {
                   "start": {
@@ -174,7 +259,7 @@
             },
             {
               "appearance": "dark",
-              "value": 0.45
+              "value": 0.32
             }
           ]
         },
@@ -191,7 +276,7 @@
             {
               "appearance": "dark",
               "value": {
-                "solid": "display-p3:0.65882,0.94118,1.00000,1.00000"
+                "solid": "display-p3:0.10980,0.43922,0.85490,1.00000"
               }
             }
           ],
@@ -202,6 +287,20 @@
             {
               "appearance": "dark",
               "value": 1
+            }
+          ]
+        },
+        {
+          "name": "crossing-shadow",
+          "image-name": "crossing-shadow.svg",
+          "glass": false,
+          "opacity-specializations": [
+            {
+              "value": 0.6
+            },
+            {
+              "appearance": "dark",
+              "value": 0.9
             }
           ]
         }
@@ -246,8 +345,8 @@
               "appearance": "dark",
               "value": {
                 "linear-gradient": [
-                  "display-p3:1.00000,0.56078,0.83922,0.65000",
-                  "display-p3:1.00000,0.45490,0.40784,0.65000"
+                  "display-p3:0.80000,0.27059,0.57255,0.70000",
+                  "display-p3:0.70588,0.17255,0.27451,0.70000"
                 ],
                 "orientation": {
                   "start": {
@@ -308,7 +407,7 @@
             {
               "appearance": "dark",
               "value": {
-                "solid": "display-p3:1.00000,0.78824,0.90196,1.00000"
+                "solid": "display-p3:0.86275,0.24706,0.40784,1.00000"
               }
             }
           ],
