@@ -89,7 +89,7 @@ func glow(_ path: CGPath, degrees: CGFloat, color: String) -> String {
     return "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\">\(rings.joined())</svg>\n"
 }
 try glow(wrench, degrees: 45, color: "#2A80FF").write(to: out.appending(path: "wrench-glow.svg"), atomically: true, encoding: .utf8)
-try glow(driver, degrees: -45, color: "#FF3B3B").write(to: out.appending(path: "screwdriver-glow.svg"), atomically: true, encoding: .utf8)
+try glow(driver, degrees: -45, color: "#E84444").write(to: out.appending(path: "screwdriver-glow.svg"), atomically: true, encoding: .utf8)
 
 // Where the tools cross. The wrench's inner light opens up so the screwdriver shows through the glass,
 // a lens of its own catches the light there, and the wrench casts a soft contact shadow.
