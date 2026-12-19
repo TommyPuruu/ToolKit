@@ -1,6 +1,6 @@
 # ToolKit
 
-Suite nativa macOS (Swift 6 + SwiftUI, macOS 15+) in un'unica finestra: Junk Cleaner, compressore lossless "in-place", convertitore universale offline, download di video da YouTube e selettore di colori.
+Suite nativa macOS (Swift 6 + SwiftUI, macOS 15+) in un'unica finestra: Junk Cleaner, compressore lossless "in-place", convertitore universale offline, vettorializzazione di immagini, download di video da YouTube e selettore di colori.
 
 ## Architettura
 
@@ -51,6 +51,15 @@ Incolli un link di YouTube e l'app mostra copertina, titolo, autore, descrizione
 - Il link viene ridotto all'identificativo del video prima di arrivare alla riga di comando.
 - Nessun aggiramento di DRM, video privati o a pagamento. Scarica solo contenuti tuoi, con licenza libera o per cui hai il permesso.
 
+## Da foto a vettoriale
+
+Trasforma foto, loghi e disegni in SVG, PDF o EPS, tutto in locale e senza componenti esterni. Quattro stili (Logo, Illustrazione, Foto, Bianco e nero), numero di colori, dettaglio, morbidezza delle curve e rimozione dello sfondo, con confronto prima/dopo e vista dei contorni.
+
+- I colori vengono ridotti in OKLab; i bordi fra due zone sono tracciati una volta sola e condivisi, quindi non restano fessure né sovrapposizioni.
+- Ogni bordo è diviso agli angoli e approssimato con linee e curve di Bézier; le immagini piccole vengono ingrandite prima, per avere bordi precisi.
+- Le zone sono a colore pieno: una fotografia diventa in stile poster, le sfumature non vengono ricostruite. Le scritte diventano forme, non testo modificabile.
+- Verifica: `ToolKit --selftest-vector <cartella> [immagine]` (solo Debug).
+
 ## Struttura
 
 ```
@@ -67,6 +76,7 @@ Sources/
     JunkCleaner/        scanner, view model, viste (Panoramica, sezioni, File grandi, Memoria, Permessi)
     LosslessCompressor/ engine + strategie, ArchiveEngine, viste
     UniversalConverter/ FormatCatalog, ConversionRegistry, motori nativi, LocalToolAdapter, viste
+    Vectorizer/         Vectorizer (colori, zone, bordi, curve), VectorDrawing (SVG, PDF, EPS), view model, vista
     VideoDownloader/    modelli e scelta delle tracce, VideoDownloader (yt-dlp), view model, vista
   UI/Components/  DropZone, FilePreviewRow, ProgressRingView, SectionCard, ConfirmationSheetView
 ```

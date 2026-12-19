@@ -22,7 +22,7 @@ enum Tool: String, CaseIterable, Identifiable, Hashable {
     case overview
     case systemJunk, mailAttachments, trashBins, largeFiles, maintenance, mediaOptimization
     case losslessCompressor, archives
-    case converter, pdfTools
+    case converter, vectorizer, pdfTools
     case videoDownloader
     case colorPicker
     case cleaningMode, permissions
@@ -41,6 +41,7 @@ enum Tool: String, CaseIterable, Identifiable, Hashable {
         case .losslessCompressor: return "Alleggerimento in-place"
         case .archives: return "Archivi"
         case .converter: return "Convertitore universale"
+        case .vectorizer: return "Da foto a vettoriale"
         case .pdfTools: return "Strumenti PDF"
         case .videoDownloader: return "Scarica video"
         case .colorPicker: return "Colori"
@@ -61,6 +62,7 @@ enum Tool: String, CaseIterable, Identifiable, Hashable {
         case .losslessCompressor: return "File più leggeri nel loro formato originale"
         case .archives: return "Crea ed estrai ZIP, 7Z, TAR, DMG, ISO e altro"
         case .converter: return "Conversione offline tra centinaia di formati"
+        case .vectorizer: return "Trasforma foto, loghi e disegni in SVG, PDF o EPS"
         case .pdfTools: return "Unisci, dividi e comprimi PDF"
         case .videoDownloader: return "Video, audio e sottotitoli da YouTube, nella qualità che scegli"
         case .colorPicker: return "Ruota, esagoni, rettangolo e contagocce, con tutti i dati di ogni colore"
@@ -81,6 +83,7 @@ enum Tool: String, CaseIterable, Identifiable, Hashable {
         case .losslessCompressor: return "arrow.down.right.and.arrow.up.left.circle.fill"
         case .archives: return "archivebox.fill"
         case .converter: return "arrow.triangle.2.circlepath.circle.fill"
+        case .vectorizer: return "point.topleft.down.to.point.bottomright.curvepath.fill"
         case .pdfTools: return "doc.on.doc.fill"
         case .videoDownloader: return "arrow.down.circle.fill"
         case .colorPicker: return "paintpalette.fill"
@@ -94,7 +97,7 @@ enum Tool: String, CaseIterable, Identifiable, Hashable {
         case .overview: return nil
         case .systemJunk, .mailAttachments, .trashBins, .largeFiles, .mediaOptimization: return .cleanup
         case .losslessCompressor, .archives: return .compression
-        case .converter, .pdfTools: return .conversion
+        case .converter, .vectorizer, .pdfTools: return .conversion
         case .videoDownloader: return .download
         case .colorPicker: return .design
         case .maintenance, .cleaningMode, .permissions: return .system

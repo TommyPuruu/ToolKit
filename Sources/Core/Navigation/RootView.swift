@@ -84,6 +84,7 @@ struct DetailRouter: View {
             case .losslessCompressor: CompressorView()
             case .archives: ArchiveView()
             case .converter: ConverterView()
+            case .vectorizer: VectorizerView()
             case .pdfTools: PDFToolsView()
             case .videoDownloader: VideoDownloadView()
             case .colorPicker: ColorPickerView()
