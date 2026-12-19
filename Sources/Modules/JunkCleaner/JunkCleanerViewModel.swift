@@ -24,6 +24,9 @@ final class JunkCleanerViewModel {
 
     init(gatekeeper: ConfirmationGatekeeper) {
         self.gatekeeper = gatekeeper
+        #if DEBUG
+        if DebugDemo.isOn { categories = DebugDemo.categories; phase = .finished }
+        #endif
     }
 
     var isBusy: Bool {

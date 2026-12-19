@@ -44,19 +44,29 @@ struct OverviewView: View {
                 }
                 SectionCard(title: "Efficienza", footer: "ToolKit lavora solo quando glielo chiedi: nessun processo resta attivo dopo la chiusura.") {
                     LabeledContent("Parallelismo attuale", value: budget.description)
-                    LabeledContent("Core", value: "\(ThermalAwareTaskScheduler.performanceCores) prestazioni · \(ThermalAwareTaskScheduler.efficiencyCores) efficienza")
+                    LabeledContent("Core", value: cores)
                     LabeledContent("Rete", value: "Solo in Scarica video, quando lo chiedi tu")
                 }
             }
             .padding(24)
         }
         .task {
+            #if DEBUG
+            if DebugDemo.isOn { (disk, memory, budget) = (DebugDemo.disk, DebugDemo.memory, DebugDemo.budget); return }
+            #endif
             let values = try? URL(filePath: "/").resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey, .volumeTotalCapacityKey])
             disk = (values?.volumeAvailableCapacityForImportantUsage ?? 0, Int64(values?.volumeTotalCapacity ?? 0))
             memory = MemoryPurger.snapshot()
             budget = ThermalAwareTaskScheduler.currentBudget()
             model.permissions.refresh()
         }
+    }
+
+    private var cores: String {
+        #if DEBUG
+        if DebugDemo.isOn { return DebugDemo.cores }
+        #endif
+        return "\(ThermalAwareTaskScheduler.performanceCores) prestazioni · \(ThermalAwareTaskScheduler.efficiencyCores) efficienza"
     }
 
     private func statCard(title: String, symbol: String, progress: Double, label: String, caption: String) -> some View {

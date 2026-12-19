@@ -15,10 +15,14 @@
 Lavora **sul tuo Mac, senza caricare i tuoi file da nessuna parte**: Internet serve solo per scaricare i video. Prima di eliminare o modificare qualcosa ti mostra sempre cosa farà e aspetta la tua conferma, e quando la chiudi non resta nessun processo attivo. Scritta in Swift 6 e SwiftUI.
 
 <p align="center">
-  <img src="docs/vettoriale.png" width="80%" alt="Da foto a vettoriale: confronto fra originale e risultato">
+  <img src="docs/panoramica.png" width="80%" alt="Panoramica dell'app">
+  <img src="docs/pulizia.png" width="49%" alt="Spazzatura di sistema: risultati dell'analisi">
+  <img src="docs/vettoriale.png" width="49%" alt="Da foto a vettoriale: confronto fra originale e risultato">
   <img src="docs/convertitore.png" width="49%" alt="Convertitore universale">
   <img src="docs/colori.png" width="49%" alt="Colori: ruota, valori e armonie">
 </p>
+
+<p align="center"><sub>Schermate con dati d'esempio.</sub></p>
 
 ## Cosa fa
 

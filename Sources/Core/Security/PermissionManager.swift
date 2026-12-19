@@ -13,6 +13,9 @@ final class PermissionManager {
     init() { refresh() }
 
     func refresh() {
+        #if DEBUG
+        if DebugDemo.isOn { hasFullDiskAccess = true; return }
+        #endif
         hasFullDiskAccess = Self.probeFullDiskAccess()
         hasAccessibility = AXIsProcessTrusted()
     }
