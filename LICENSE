@@ -1,0 +1,62 @@
+Copyright (c) 2026 TommyPuruu. Tutti i diritti riservati. All rights reserved.
+
+ITALIANO
+
+Il codice sorgente, l'app ToolKit, l'icona, la grafica e i testi di questo
+repository ("il Software") appartengono a TommyPuruu.
+
+Puoi:
+- scaricare l'app ToolKit dalla pagina ufficiale del progetto e usarla
+  gratuitamente;
+- leggere il codice sorgente su GitHub.
+
+Senza un permesso scritto del titolare non puoi:
+- copiare, modificare o riutilizzare il Software, in tutto o in parte;
+- ripubblicarlo o distribuirlo, anche gratis o con un altro nome;
+- venderlo, noleggiarlo, concederlo in licenza o includerlo in altri prodotti
+  o servizi.
+
+Restano validi i diritti che la legge ti riconosce comunque e quelli che i
+Termini di servizio di GitHub danno ai suoi utenti, come vedere il repository
+e farne un fork dentro GitHub. Un fork non dà altri diritti sul Software.
+
+Componenti di terzi: yt-dlp, FFmpeg, LAME, Opus e QuickJS, inclusi nell'app,
+non sono coperti da questa licenza e restano soggetti alle rispettive licenze,
+allegate all'app. Nulla in questo testo limita i diritti che quelle licenze
+ti danno.
+
+Il Software è fornito "così com'è", senza garanzie di alcun tipo. Nei limiti
+consentiti dalla legge, il titolare non risponde dei danni derivanti dall'uso.
+
+Per chiedere un permesso, apri una segnalazione (Issue) su
+https://github.com/TommyPuruu/ToolKit
+
+------------------------------------------------------------------------------
+
+ENGLISH
+
+The source code, the ToolKit app, its icon, artwork and texts in this
+repository ("the Software") belong to TommyPuruu.
+
+You may:
+- download the ToolKit app from the official project page and use it free of
+  charge;
+- read the source code on GitHub.
+
+Without the owner's written permission you may not:
+- copy, modify or reuse the Software, in whole or in part;
+- republish or distribute it, even free of charge or under another name;
+- sell, rent or sublicense it, or include it in other products or services.
+
+Rights that the law grants you regardless, and those that GitHub's Terms of
+Service give its users, such as viewing the repository and forking it within
+GitHub, are unaffected. A fork grants no further rights to the Software.
+
+Third-party components: yt-dlp, FFmpeg, LAME, Opus and QuickJS, included in
+the app, are not covered by this license and remain under their own licenses,
+supplied with the app. Nothing here limits the rights those licenses give you.
+
+The Software is provided "as is", without warranty of any kind. To the extent
+permitted by law, the owner is not liable for damages arising from its use.
+
+To ask for permission, open an issue at https://github.com/TommyPuruu/ToolKit

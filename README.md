@@ -162,3 +162,7 @@ build.noindex/DerivedData/Build/Products/Debug/ToolKit.app/Contents/MacOS/ToolKi
 - **PhotoKit** non permette alle app di terze parti di svuotare "Eliminati di recente": l'app apre Foto. Allo stesso modo il Cestino di Mail va svuotato da Mail, per non corrompere l'indice.
 - **Video**: l'opzione "HEVC percettivamente identico" ricodifica e non è bit-exact. È disattivata di default e segnalata nel riepilogo.
 - **App Sandbox disattivata**: un pulitore di sistema deve leggere `~/Library/Caches`, `/Library/Logs` e altri percorsi simili. Hardened Runtime resta attivo.
+
+## Licenza
+
+© 2026 TommyPuruu. Tutti i diritti riservati. Puoi scaricare e usare l'app gratuitamente e leggere il codice, ma non copiarlo, modificarlo, ridistribuirlo o venderlo senza permesso scritto. I componenti di terzi mantengono le loro licenze. Testo completo in [LICENSE](LICENSE).
