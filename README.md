@@ -86,6 +86,7 @@ cp local.env.example local.env  # Team ID per la firma (e percorso di Xcode se n
 ./build.sh                      # xcodegen + xcodebuild Debug
                                 # la prima volta compila anche i componenti inclusi (circa 3 minuti)
 ./make-dmg.sh                   # build Release firmata + ToolKit.dmg nella cartella superiore
+./make-share-dmg.sh             # copia anonima da condividere: firma generica, nessun dato personale
 ```
 
 Verifica end-to-end dei motori (solo Debug): genera file campione, li converte e li rilegge, crea ed estrae archivi, testa le regole del guard ed esegue una scansione in sola lettura.
