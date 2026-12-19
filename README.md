@@ -2,6 +2,12 @@
 
 Suite nativa macOS (Swift 6 + SwiftUI, macOS 15+) in un'unica finestra: Junk Cleaner, compressore lossless "in-place", convertitore universale offline, vettorializzazione di immagini, download di video da YouTube e selettore di colori.
 
+## Scarica
+
+**[⬇ Scarica ToolKit.dmg](https://github.com/TommyPuruu/ToolKit/releases/latest/download/ToolKit.dmg)** · macOS 15 o successivo, Apple Silicon e Intel · [tutte le versioni](https://github.com/TommyPuruu/ToolKit/releases)
+
+Apri il DMG e trascina ToolKit in Applicazioni. L'app non è autenticata da Apple: al primo avvio macOS la blocca. Vai in Impostazioni di Sistema › Privacy e sicurezza e premi «Apri comunque».
+
 ## Architettura
 
 ```mermaid
